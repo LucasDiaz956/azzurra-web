@@ -1,0 +1,400 @@
+/* Paleta de Cores e Variáveis */
+:root {
+    --azul-escuro: #0A2540;
+    --azul-azzurra: #0066CC; 
+    --azul-claro: #E6F0FA; 
+    --cinza-fundo: #F8F9FA;
+    --texto-principal: #333333;
+}
+
+body {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    color: var(--texto-principal);
+    animation: fadeInPage 0.5s ease-in-content;
+}
+
+/* Navbar */
+.navbar {
+    background-color: #ffffff;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    padding: 20px 0;
+    transition: all 0.4s ease-in-out;
+}
+
+.navbar-brand img {
+    border-radius: 4px; 
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    max-height: 50px; 
+    width: auto;
+    display: block;
+}
+
+.nav-link {
+    font-weight: 500;
+    color: var(--texto-principal) !important;
+    transition: color 0.3s ease;
+    padding-top: 15px !important;
+}
+
+.navbar-transparent {
+    background-color: transparent !important;
+    box-shadow: none !important;
+}
+
+.navbar-transparent .nav-link {
+    color: #ffffff !important; /* Links brancos sobre a imagem */
+}
+
+.navbar-scrolled {
+    background-color: #ffffff !important;
+    padding: 10px 0;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.1) !important;
+}
+
+.navbar-scrolled .nav-link {
+    color: #333333 !important; /* Links escuros sobre o fundo branco */
+}
+
+.navbar-brand img {
+    transition: transform 0.3s ease;
+}
+
+/* Hero Section */
+.hero-section {
+    height: 100vh;
+    min-height: 600px;
+    background: linear-gradient(to right, rgba(10, 37, 64, 0.9), rgba(0, 102, 204, 0.7)), url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2070&auto=format&fit=crop') center/cover no-repeat;
+    background-size: cover;
+}
+.hero-section h1 {
+    font-weight: 800;
+    font-size: 3rem;
+}
+
+/* Títulos de Seção */
+.section-title {
+    color: var(--azul-escuro);
+    font-weight: 700;
+    margin-bottom: 3rem;
+    position: relative;
+    padding-bottom: 10px;
+}
+.section-title::after {
+    content: '';
+    position: absolute;
+    display: block;
+    width: 60px;
+    height: 4px;
+    background: var(--azul-azzurra);
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.empresas-title {
+    color: var(--azul-escuro);
+}
+
+/* Cards Gerais */
+.custom-card {
+    border: none;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    height: 100%;
+}
+.custom-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.services-section {
+    background-color: #fcfdfe;
+}
+
+.service-card {
+    background: #ffffff;
+    border: none;
+    border-radius: 15px;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+
+/* Efeito de borda colorida que aparece no hover */
+.service-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 0;
+    background: linear-gradient(135deg, #007bff, #0056b3);
+    z-index: -1;
+    transition: all 0.4s ease;
+}
+
+.service-card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 15px 30px rgba(0, 123, 255, 0.15) !important;
+}
+
+.service-card:hover::before {
+    height: 5px; 
+}
+
+/* Estilo do Ícone */
+.icon-wrapper {
+    width: 80px;
+    height: 80px;
+    background-color: #e7f1ff;
+    color: #007bff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    transition: all 0.4s ease;
+}
+
+.service-card:hover .icon-wrapper {
+    background-color: #007bff;
+    color: #ffffff;
+    transform: rotateY(360deg);
+}
+
+.service-card h4 {
+    color: #333;
+    transition: color 0.3s ease;
+}
+
+.service-card:hover h4 {
+    color: #007bff;
+}
+
+/* Ícones Serviços */
+.service-icon {
+    font-size: 2.5rem;
+    color: var(--azul-azzurra);
+    margin-bottom: 15px;
+}
+
+/* Container do Slider */
+.atuacao-slider {
+    display: flex;
+    overflow-x: auto;     
+    scroll-behavior: smooth;
+    gap: 20px;
+    padding: 20px 5px 30px 5px; 
+}
+
+
+.atuacao-slider::-webkit-scrollbar {
+    height: 10px;             
+}
+
+.atuacao-slider::-webkit-scrollbar-track {
+    background: #f1f1f1;       
+    border-radius: 10px;
+}
+
+.atuacao-slider::-webkit-scrollbar-thumb {
+    background: #0056b3;   
+    border-radius: 10px;
+    border: 2px solid #f1f1f1;
+}
+
+.atuacao-slider::-webkit-scrollbar-thumb:hover {
+    background: #003d7a;     
+}
+
+/* Card Estilo Vertical */
+.atuacao-card {
+    width: 320px;         
+    height: 400px;         
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: pointer;
+    flex-shrink: 0;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.atuacao-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; 
+    object-position: center; 
+    transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Overlay com Blur */
+.atuacao-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 32, 77, 0.7); /* Azul escuro semi-transparente */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+    opacity: 0;
+    -webkit-backdrop-filter: blur(0px);
+    backdrop-filter: blur(0px);
+    transition: all 0.4s ease;
+    color: white;
+}
+
+/* Hover Effects */
+.atuacao-card:hover img {
+    transform: scale(1.1);
+    filter: blur(3px) brightness(0.7);
+}
+
+.atuacao-card:hover .atuacao-overlay {
+    opacity: 1;
+    -webkit-backdrop-filter: blur(5px);
+    backdrop-filter: blur(5px);
+}
+
+.atuacao-overlay h4 {
+    font-weight: 700;
+    margin-bottom: 10px;
+    transform: translateY(20px);
+    transition: all 0.4s ease;
+}
+
+.atuacao-card:hover h4 {
+    transform: translateY(0);
+}
+
+/* Exposição de Produtos */
+.produto-showcase {
+    background-color: var(--azul-claro);
+}
+.produto-img {
+    height: 250px;
+    object-fit: cover;
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+}
+
+/* Carrossel Infinito de Clientes */
+.clientes-section {
+    background-color: white;
+    padding: 40px 0;
+    overflow: hidden;
+}
+.logo-slider {
+    display: flex;
+    width: calc(200px * 10); /* Ajuste conforme número de logos */
+    animation: scroll 20s linear infinite;
+}
+.logo-slide {
+    width: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 20px;
+}
+.logo-slide img {
+    max-width: 100%;
+    filter: grayscale(100%);
+    opacity: 0.6;
+    transition: all 0.3s;
+}
+.logo-slide img:hover {
+    filter: none;
+    opacity: 1;
+}
+@keyframes scroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(calc(-200px * 5)); } /* Metade do tamanho total para loop suave */
+}
+
+/* Botões */
+.btn-primary-custom {
+    background-color: var(--azul-azzurra);
+    border: none;
+    padding: 10px 25px;
+    font-weight: 600;
+}
+.btn-primary-custom:hover {
+    background-color: var(--azul-escuro);
+}
+
+/* Formulário de Contato */
+#contato .form-control, #contato .form-select {
+    border-radius: 5px;
+    padding: 0.6rem;
+    font-size: 0.9rem;
+}
+
+#contato .form-control::placeholder {
+    color: #adb5bd;
+}
+
+#contato .form-control:focus, #contato .form-select:focus {
+    background-color: #1a1d20;
+    border-color: var(--azul-azzurra);
+    box-shadow: 0 0 0 0.25rem rgba(0, 86, 179, 0.25);
+    color: white;
+}
+
+.footer-contact-list li {
+    line-height: 1.6; 
+}
+
+.footer-contact-list i {
+    min-width: 20px;
+}
+
+.border-hover:hover {
+    color: #ffffff !important;
+    text-decoration: underline !important;
+}
+
+
+/* Animação */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Animação de entrada lateral (para as fotos dos produtos) */
+@keyframes fadeInRight {
+    from {
+        opacity: 0;
+        transform: translateX(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Aplicação das classes */
+.animate-fade-in {
+    animation: fadeInUp 0.8s ease-out forwards;
+}
+
+.animate-delay-1 { animation-delay: 0.2s; }
+.animate-delay-2 { animation-delay: 0.4s; }
+
+/* Garante que o elemento comece invisível antes da animação */
+.reveal {
+    opacity: 0;
+}
+
+@keyframes fadeInPage {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
